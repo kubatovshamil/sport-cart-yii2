@@ -40,9 +40,10 @@ curl http://127.0.0.1:8080/api/health
 make up        # собрать и запустить app + nginx, дождаться healthcheck
 make down      # остановить контейнеры
 make restart   # перезапустить
-make logs      # смотреть логи app + nginx
-make logs-app  # смотреть runtime/logs/app.log
-make shell     # зайти в контейнер app
+make logs        # смотреть логи app + nginx
+make logs-app    # смотреть runtime/logs/app.log
+make logs-xdebug # смотреть runtime/logs/xdebug.log
+make shell       # зайти в контейнер app
 make test      # запустить PHPUnit
 make install   # composer install внутри контейнера
 make clean     # остановить и удалить volumes (vendor, runtime, cache)
