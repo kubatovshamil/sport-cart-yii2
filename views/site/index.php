@@ -213,9 +213,4 @@
             </div>
         </aside>
     </main>
-
-    <footer>
-        <span>Тестовое задание · PHP 8.5 · Yii2 2.0.55 · Vue 3</span>
-        <span>Данные каталога и правила лежат в <code>config/</code></span>
-    </footer>
 </div>
