@@ -168,10 +168,25 @@ requests/               примеры запросов и ответа
 1. `Settings → PHP → Debug`: Xdebug, порт `9003`, включить
    «Can accept external connections».
 2. Нажать «Start Listening for PHP Debug Connections».
-3. `Settings → PHP → Servers`: добавить сервер, host `localhost`, порт `8080`,
-   включить path mapping: корень проекта → `/var/www/html`.
+3. `Settings → PHP → Servers` → `+`:
+   - **Name**: `sport-cart` (должно совпадать с `PHP_IDE_CONFIG` в `compose.yaml`);
+   - **Host**: `localhost`;
+   - **Port**: `8080`;
+   - **Debugger**: `Xdebug`;
+   - включить **Use path mappings**;
+   - **Project files**: корень проекта `sport-cart-yii2`;
+   - **Absolute path on the server**: `/var/www/html`.
 4. Поставить breakpoint в `controllers/CartController.php` или
    `src/Domain/Pricing/CartCalculator.php` и открыть страницу.
+
+В `compose.yaml` уже передаётся:
+
+```yaml
+PHP_IDE_CONFIG: "serverName=sport-cart"
+```
+
+Если переименуете сервер в PhpStorm, поменяйте `serverName` в `compose.yaml`
+или в `.env`, иначе PhpStorm не применит path mapping.
 
 #### VS Code
 

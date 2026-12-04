@@ -12,6 +12,7 @@ services:
       COOKIE_VALIDATION_KEY: "${COOKIE_VALIDATION_KEY:-docker-dev-cookie-key-change-me}"
       COMPOSER_CACHE_DIR: /tmp/composer-cache
       XDEBUG_MODE: "${XDEBUG_MODE:-debug,develop}"
+      PHP_IDE_CONFIG: "${PHP_IDE_CONFIG:-serverName=sport-cart}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
