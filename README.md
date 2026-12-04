@@ -90,8 +90,9 @@ compose.yaml            Docker Compose: app (PHP-FPM) + web (Nginx)
 Makefile                make up / down / test / logs / shell
 docker/
   php/Dockerfile        PHP 8.5 FPM + Composer
-  php/entrypoint.sh     composer install при первом запуске + права на runtime
+  php/entrypoint.sh     подготовка vendor и прав на runtime
   php/php.ini           настройки PHP
+  php/xdebug.ini        Xdebug: порт 9003, host.docker.internal
   nginx/default.conf    Nginx + fastcgi на app:9000
 config/
   web.php               конфигурация Yii2-приложения
@@ -149,6 +150,65 @@ requests/               примеры запросов и ответа
   healthcheck PHP-FPM станет зелёным.
 - `make test` запускает одноразовый контейнер через `docker compose run --rm`,
   не поднимая Nginx.
+
+### Отладка Xdebug
+
+В образ установлен Xdebug 3. Настройки — `docker/php/xdebug.ini`:
+
+- порт `9003`;
+- `client_host=host.docker.internal` (в `compose.yaml` добавлен
+  `extra_hosts: host.docker.internal:host-gateway`, поэтому работает и на Linux);
+- `start_with_request=yes` — отладчик подключается на каждом запросе;
+- `idekey=PHPSTORM`;
+- лог: `runtime/logs/xdebug.log`, смотреть через `make logs-xdebug`.
+
+#### PhpStorm
+
+1. `Settings → PHP → Debug`: Xdebug, порт `9003`, включить
+   «Can accept external connections».
+2. Нажать «Start Listening for PHP Debug Connections».
+3. `Settings → PHP → Servers`: добавить сервер, host `localhost`, порт `8080`,
+   включить path mapping: корень проекта → `/var/www/html`.
+4. Поставить breakpoint в `controllers/CartController.php` или
+   `src/Domain/Pricing/CartCalculator.php` и открыть страницу.
+
+#### VS Code
+
+Установить расширение `xdebug.php-debug` и добавить `.vscode/launch.json`:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Listen for Xdebug",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "pathMappings": {
+        "/var/www/html": "${workspaceFolder}"
+      }
+    }
+  ]
+}
+```
+
+#### Если отладка не нужна
+
+В `.env`:
+
+```dotenv
+XDEBUG_MODE=off
+```
+
+Затем `make up`. Так PHP не будет пытаться подключиться к IDE на каждом
+запросе. `make test`, `make install` и `make composer` уже запускаются с
+`XDEBUG_MODE=off`, чтобы CLI-команды не тормозили.
+
+Если нужен режим «только по триггеру», замените в `docker/php/xdebug.ini`
+`xdebug.start_with_request = yes` на `trigger`, пересоберите образ и включите
+отладку через браузерное расширение или параметр `?XDEBUG_TRIGGER=1`.
+Для API-запросов из Vue удобнее оставить `yes`.
 
 ## API
 
