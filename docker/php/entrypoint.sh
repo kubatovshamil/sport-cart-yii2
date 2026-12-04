@@ -16,6 +16,7 @@ if [ ! -f vendor/autoload.php ]; then
 fi
 
 mkdir -p runtime/logs
+touch runtime/logs/xdebug.log
 chown -R www-data:www-data runtime
 chmod -R ug+rwX runtime
 
