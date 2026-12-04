@@ -13,6 +13,8 @@ return [
     'id' => 'sport-cart',
     'name' => 'SportCart',
     'basePath' => dirname(__DIR__),
+    'language' => 'ru-RU',
+    'sourceLanguage' => 'en-US',
     'bootstrap' => ['log'],
     'aliases' => [
         '@app' => dirname(__DIR__),
