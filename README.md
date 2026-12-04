@@ -18,11 +18,13 @@
 
 ## Быстрый старт
 
-Нужны PHP 8.3+ и Composer. Проверялось на PHP 8.5.4.
+### Docker (рекомендуется)
+
+Нужны Docker и Docker Compose. PHP и Composer внутри контейнера.
 
 ```bash
-composer install
-composer serve
+cp .env.example .env
+make up
 ```
 
 Откройте [http://127.0.0.1:8080](http://127.0.0.1:8080) — это страница корзины.
@@ -30,6 +32,42 @@ API доступно по тем же адресам:
 
 ```bash
 curl http://127.0.0.1:8080/api/health
+```
+
+Основные команды:
+
+```bash
+make up        # собрать и запустить app + nginx, дождаться healthcheck
+make down      # остановить контейнеры
+make restart   # перезапустить
+make logs      # смотреть логи app + nginx
+make logs-app  # смотреть runtime/logs/app.log
+make shell     # зайти в контейнер app
+make test      # запустить PHPUnit
+make install   # composer install внутри контейнера
+make clean     # остановить и удалить volumes (vendor, runtime, cache)
+```
+
+Порт по умолчанию — `8080`, меняется в `.env`:
+
+```dotenv
+WEB_PORT=8080
+COOKIE_VALIDATION_KEY=change-me-in-local-env
+```
+
+Composer-зависимости ставятся в образ при сборке, а при первом запуске быстро
+копируются в volume `vendor`. Поэтому `make up` не ждёт `composer install` при
+каждом старте. Код проекта смонтирован в контейнер, изменения подхватываются без
+пересборки.
+
+### Локально, без Docker
+
+Нужны PHP 8.3+ и Composer. Проверялось на PHP 8.5.4 локально и PHP 8.5.13
+в Docker-образе.
+
+```bash
+composer install
+composer serve
 ```
 
 Запуск тестов:
@@ -42,12 +80,19 @@ composer test
 
 `composer serve` запускает встроенный PHP-сервер с `web/router.php`: существующие
 файлы отдаются как статика, остальные запросы идут в `web/index.php`.
-Для Apache/Nginx нужен rewrite на `web/index.php`; пример для Apache лежит в
-`web/.htaccess`.
+Для Apache/Nginx нужен rewrite на `web/index.php`; примеры лежат в `web/.htaccess`
+и `docker/nginx/default.conf`.
 
 ## Структура
 
 ```text
+compose.yaml            Docker Compose: app (PHP-FPM) + web (Nginx)
+Makefile                make up / down / test / logs / shell
+docker/
+  php/Dockerfile        PHP 8.5 FPM + Composer
+  php/entrypoint.sh     composer install при первом запуске + права на runtime
+  php/php.ini           настройки PHP
+  nginx/default.conf    Nginx + fastcgi на app:9000
 config/
   web.php               конфигурация Yii2-приложения
   console.php           конфигурация консольного приложения
@@ -92,6 +137,18 @@ requests/               примеры запросов и ответа
   команде, очереди или другом фреймворке.
 - `SiteController::actionError` отдаёт JSON для `/api/*` и HTML для остальных
   страниц.
+
+### Docker-устройство
+
+- `app` — PHP 8.5 FPM, Composer, PHPUnit. Код монтируется из рабочей папки.
+- `web` — Nginx, проксирует PHP в `app:9000`, отдаёт статику из `web/assets`.
+- `vendor`, `runtime`, `composer-cache` — named volumes. Поэтому `vendor`
+  переживает перезапуски, а `make clean` удаляет его вместе с остальными
+  volume'ами.
+- `make up` использует `docker compose up --wait`: Make вернётся, когда
+  healthcheck PHP-FPM станет зелёным.
+- `make test` запускает одноразовый контейнер через `docker compose run --rm`,
+  не поднимая Nginx.
 
 ## API
 
