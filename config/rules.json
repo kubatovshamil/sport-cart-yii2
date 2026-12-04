@@ -1,0 +1,16 @@
+{
+    "registered_discount_percent": 5,
+    "gift_threshold": 5000,
+    "free_delivery_threshold": 5000,
+    "gift_product_id": "gift-bar",
+    "delivery": {
+        "standard": {
+            "title": "Стандартная доставка",
+            "price": 350
+        },
+        "express": {
+            "title": "Экспресс-доставка",
+            "price": 700
+        }
+    }
+}

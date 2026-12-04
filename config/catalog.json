@@ -1,0 +1,187 @@
+{
+    "legal_entities": [
+        {
+            "id": "le-1",
+            "name": "ООО «СпортПит»"
+        },
+        {
+            "id": "le-2",
+            "name": "ИП «Мерч»"
+        }
+    ],
+    "categories": [
+        {
+            "id": "sports-nutrition",
+            "title": "Спортпит",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": {
+                "title": "Зимняя скидка на спортпит",
+                "percent": 10,
+                "valid_from": "2026-01-01",
+                "valid_to": "2027-12-31"
+            }
+        },
+        {
+            "id": "protein",
+            "title": "Протеин",
+            "parent_id": "sports-nutrition",
+            "hidden": false,
+            "promotion": null
+        },
+        {
+            "id": "creatine",
+            "title": "Креатин",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": {
+                "title": "Скидка на креатин",
+                "percent": 5,
+                "valid_from": "2026-01-01",
+                "valid_to": "2027-12-31"
+            }
+        },
+        {
+            "id": "protein-sale",
+            "title": "Протеин: витрина акций",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": {
+                "title": "Витрина протеина",
+                "percent": 15,
+                "valid_from": "2026-12-01",
+                "valid_to": "2027-01-15"
+            }
+        },
+        {
+            "id": "merch",
+            "title": "Мерч",
+            "parent_id": null,
+            "hidden": false,
+            "promotion": null
+        },
+        {
+            "id": "apparel",
+            "title": "Одежда",
+            "parent_id": "merch",
+            "hidden": false,
+            "promotion": null
+        },
+        {
+            "id": "shakers",
+            "title": "Шейкеры",
+            "parent_id": "merch",
+            "hidden": true,
+            "promotion": {
+                "title": "Скрытая акция на шейкеры",
+                "percent": 20,
+                "valid_from": "2026-01-01",
+                "valid_to": "2027-12-31"
+            }
+        },
+        {
+            "id": "clearance",
+            "title": "Распродажа",
+            "parent_id": null,
+            "hidden": true,
+            "promotion": {
+                "title": "Скрытая распродажа",
+                "percent": 50,
+                "valid_from": "2026-01-01",
+                "valid_to": "2027-12-31"
+            }
+        }
+    ],
+    "products": [
+        {
+            "id": "whey-90",
+            "name": "Whey Protein 90, 900 г",
+            "price": 3500,
+            "category_ids": ["protein"],
+            "seller_id": "le-1",
+            "sellable": true
+        },
+        {
+            "id": "whey-iso",
+            "name": "Whey Isolate, 900 г",
+            "price": 4200,
+            "category_ids": ["protein", "protein-sale", "clearance"],
+            "seller_id": "le-1",
+            "sellable": true
+        },
+        {
+            "id": "creatine-300",
+            "name": "Creatine Monohydrate, 300 г",
+            "price": 1500,
+            "category_ids": ["creatine"],
+            "seller_id": "le-1",
+            "sellable": true
+        },
+        {
+            "id": "bcaa-211",
+            "name": "BCAA 2:1:1, 250 г",
+            "price": 2200,
+            "category_ids": ["sports-nutrition"],
+            "seller_id": "le-1",
+            "sellable": true
+        },
+        {
+            "id": "shaker-700",
+            "name": "Шейкер SportCart, 700 мл",
+            "price": 900,
+            "category_ids": ["shakers"],
+            "seller_id": "le-2",
+            "sellable": true
+        },
+        {
+            "id": "tshirt-sport",
+            "name": "Футболка SportCart",
+            "price": 2500,
+            "category_ids": ["apparel"],
+            "seller_id": "le-2",
+            "sellable": true
+        },
+        {
+            "id": "gift-bar",
+            "name": "Подарок: протеиновый батончик",
+            "price": 0,
+            "category_ids": [],
+            "seller_id": "le-1",
+            "sellable": false
+        }
+    ],
+    "promo_codes": [
+        {
+            "code": "SPORT10",
+            "title": "Спортивная десятка",
+            "percent": 10,
+            "valid_from": "2026-01-01",
+            "valid_to": "2027-12-31",
+            "min_order_amount": 3000
+        },
+        {
+            "code": "NEWYEAR15",
+            "title": "Новогодняя скидка",
+            "percent": 15,
+            "valid_from": "2026-12-01",
+            "valid_to": "2027-01-15",
+            "min_order_amount": 5000
+        },
+        {
+            "code": "EXPIRED20",
+            "title": "Просроченный промокод",
+            "percent": 20,
+            "valid_from": "2025-01-01",
+            "valid_to": "2025-12-31",
+            "min_order_amount": null
+        },
+        {
+            "code": "BIG5",
+            "title": "Крупный заказ",
+            "percent": 5,
+            "valid_from": "2026-01-01",
+            "valid_to": "2027-12-31",
+            "min_order_amount": 10000
+        }
+    ]
+}
