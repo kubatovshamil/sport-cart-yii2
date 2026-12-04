@@ -1,0 +1,114 @@
+{
+  "currency": "RUB",
+  "calculated_at": "2026-12-15T12:00:00+03:00",
+  "lines": [
+    {
+      "product_id": "whey-90",
+      "name": "Whey Protein 90, 900 г",
+      "quantity": 2,
+      "unit_price": 3500,
+      "base_amount": 7000,
+      "discounts": [
+        {
+          "source": "category",
+          "id": "sports-nutrition",
+          "title": "Зимняя скидка на спортпит",
+          "percent": 10
+        },
+        {
+          "source": "registered",
+          "id": "registered",
+          "title": "Скидка зарегистрированного покупателя",
+          "percent": 5
+        },
+        {
+          "source": "promo_code",
+          "id": "SPORT10",
+          "title": "Промокод SPORT10",
+          "percent": 10
+        }
+      ],
+      "discount_percent": 25,
+      "discount_amount": 1750,
+      "total": 5250,
+      "seller": {
+        "id": "le-1",
+        "name": "ООО «СпортПит»"
+      }
+    },
+    {
+      "product_id": "tshirt-sport",
+      "name": "Футболка SportCart",
+      "quantity": 1,
+      "unit_price": 2500,
+      "base_amount": 2500,
+      "discounts": [
+        {
+          "source": "registered",
+          "id": "registered",
+          "title": "Скидка зарегистрированного покупателя",
+          "percent": 5
+        },
+        {
+          "source": "promo_code",
+          "id": "SPORT10",
+          "title": "Промокод SPORT10",
+          "percent": 10
+        }
+      ],
+      "discount_percent": 15,
+      "discount_amount": 375,
+      "total": 2125,
+      "seller": {
+        "id": "le-2",
+        "name": "ИП «Мерч»"
+      }
+    }
+  ],
+  "summary": {
+    "base_subtotal": 9500,
+    "discount_total": 2125,
+    "subtotal": 7375,
+    "delivery": {
+      "type": "express",
+      "title": "Экспресс-доставка",
+      "price": 700,
+      "cost": 700,
+      "free": false,
+      "reason": "express_always_paid"
+    },
+    "gift": {
+      "product_id": "gift-bar",
+      "name": "Подарок: протеиновый батончик",
+      "quantity": 1,
+      "price": 0
+    },
+    "total": 8075
+  },
+  "promo_code": {
+    "code": "SPORT10",
+    "title": "Спортивная десятка",
+    "percent": 10,
+    "discount_amount": 950
+  },
+  "payments": [
+    {
+      "legal_entity": {
+        "id": "le-1",
+        "name": "ООО «СпортПит»"
+      },
+      "goods_total": 5250,
+      "delivery": 498,
+      "amount": 5748
+    },
+    {
+      "legal_entity": {
+        "id": "le-2",
+        "name": "ИП «Мерч»"
+      },
+      "goods_total": 2125,
+      "delivery": 202,
+      "amount": 2327
+    }
+  ]
+}

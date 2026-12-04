@@ -1,0 +1,61 @@
+### Проверка живости
+GET http://127.0.0.1:8080/api/health
+
+### Каталог для демо-страницы
+GET http://127.0.0.1:8080/api/catalog
+
+### Расчёт корзины: два юрлица, промокод, экспресс-доставка
+POST http://127.0.0.1:8080/api/cart/calculate
+Content-Type: application/json
+
+{
+  "customer": {
+    "registered": true
+  },
+  "items": [
+    {
+      "product_id": "whey-90",
+      "quantity": 2
+    },
+    {
+      "product_id": "tshirt-sport",
+      "quantity": 1
+    }
+  ],
+  "promo_code": "SPORT10",
+  "delivery": "express",
+  "now": "2026-12-15T12:00:00+03:00"
+}
+
+### Проверка скрытой категории: скидка 20% не должна примениться
+POST http://127.0.0.1:8080/api/cart/calculate
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "product_id": "shaker-700",
+      "quantity": 1
+    }
+  ],
+  "delivery": "standard",
+  "now": "2026-12-15T12:00:00+03:00"
+}
+
+### Проверка минимальной суммы промокода: ожидается 422
+POST http://127.0.0.1:8080/api/cart/calculate
+Content-Type: application/json
+
+{
+  "customer": {
+    "registered": true
+  },
+  "items": [
+    {
+      "product_id": "whey-90",
+      "quantity": 1
+    }
+  ],
+  "promo_code": "SPORT10",
+  "now": "2026-12-15T12:00:00+03:00"
+}
