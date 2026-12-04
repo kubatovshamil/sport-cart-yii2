@@ -1,0 +1,9 @@
+.git
+.gitignore
+.idea
+.vscode
+.phpunit.cache
+vendor
+runtime
+docs
+*.log

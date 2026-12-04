@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set -eu
+
+cd /var/www/html
+
+if [ ! -f vendor/autoload.php ]; then
+    if [ -d /opt/vendor ]; then
+        echo "==> Seeding vendor volume from image"
+        mkdir -p vendor
+        cp -a /opt/vendor/. vendor/
+    else
+        echo "==> Installing Composer dependencies"
+        composer install --no-interaction --prefer-dist --no-progress
+    fi
+fi
+
+mkdir -p runtime/logs
+chown -R www-data:www-data runtime
+chmod -R ug+rwX runtime
+
+exec "$@"

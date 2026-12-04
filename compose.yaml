@@ -1,0 +1,43 @@
+name: sport-cart-yii2
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    working_dir: /var/www/html
+    environment:
+      YII_DEBUG: "1"
+      YII_ENV: dev
+      COOKIE_VALIDATION_KEY: "${COOKIE_VALIDATION_KEY:-docker-dev-cookie-key-change-me}"
+      COMPOSER_CACHE_DIR: /tmp/composer-cache
+    volumes:
+      - ./:/var/www/html
+      - vendor:/var/www/html/vendor
+      - runtime:/var/www/html/runtime
+      - composer-cache:/tmp/composer-cache
+    expose:
+      - "9000"
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  vendor:
+  runtime:
+  composer-cache:
