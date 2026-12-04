@@ -11,7 +11,7 @@ if [ ! -f vendor/autoload.php ]; then
         cp -a /opt/vendor/. vendor/
     else
         echo "==> Installing Composer dependencies"
-        composer install --no-interaction --prefer-dist --no-progress
+        XDEBUG_MODE=off composer install --no-interaction --prefer-dist --no-progress
     fi
 fi
 

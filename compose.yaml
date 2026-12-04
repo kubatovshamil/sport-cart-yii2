@@ -11,6 +11,9 @@ services:
       YII_ENV: dev
       COOKIE_VALIDATION_KEY: "${COOKIE_VALIDATION_KEY:-docker-dev-cookie-key-change-me}"
       COMPOSER_CACHE_DIR: /tmp/composer-cache
+      XDEBUG_MODE: "${XDEBUG_MODE:-debug,develop}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./:/var/www/html
       - vendor:/var/www/html/vendor
@@ -19,7 +22,7 @@ services:
     expose:
       - "9000"
     healthcheck:
-      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      test: ["CMD-SHELL", "XDEBUG_MODE=off php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
       interval: 5s
       timeout: 3s
       retries: 12
