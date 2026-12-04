@@ -41,13 +41,13 @@ logs-app:
 shell:
 	docker compose exec app sh
 
-test:
+test: build
 	docker compose run --rm --no-deps app ./vendor/bin/phpunit
 
-install:
+install: build
 	docker compose run --rm --no-deps app composer install --no-interaction
 
-composer:
+composer: build
 	docker compose run --rm --no-deps app composer $(ARGS)
 
 clean:
